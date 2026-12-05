@@ -16,7 +16,7 @@ QuickLoan is a cloud-hosted loan application platform developed using:
 
 # Architecture
 
-![AWS Project Architecture](SS/AWS%20Project%20Architecture.png)
+![AWS Project Architecture]([SS/AWS%20Project%20Architecture.png](https://raw.githubusercontent.com/shidesh27/QuickLoan-Highly-Available-Loan-Application-Deployment-on-AWS/20d166b167cd20481decd1ff5362e92d6f6f7508/SS/AWS%20Project%20Architecture.png))
 
 ___________________________________________________________________________________________________________________________________________________________________________________________________________________
 The project was deployed on AWS using a multi-tier architecture. A custom VPC was designed with public and private subnets across multiple Availability Zones. The application servers were hosted on Amazon EC2, while the database was hosted securely on Amazon RDS in a private subnet.
