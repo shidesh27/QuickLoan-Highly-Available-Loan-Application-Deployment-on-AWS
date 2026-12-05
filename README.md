@@ -16,7 +16,7 @@ QuickLoan is a cloud-hosted loan application platform developed using:
 
 # Architecture
 
-![AWS Project Architecture](AWS%20Project%20Architecture.png)
+![AWS Project Architecture](SS/AWS%20Project%20Architecture.png)
 
 ___________________________________________________________________________________________________________________________________________________________________________________________________________________
 The project was deployed on AWS using a multi-tier architecture. A custom VPC was designed with public and private subnets across multiple Availability Zones. The application servers were hosted on Amazon EC2, while the database was hosted securely on Amazon RDS in a private subnet.
@@ -69,8 +69,8 @@ CloudWatch alarms and SNS notifications were configured for infrastructure monit
 
 - No-IP Dynamic DNS
 
-![Website Screenshot](Screenshots/WebsiteIMG.png)
-![Website Screenshot](Screenshots/WebsiteIMG2.png)
+![Website Screenshot](SS/Website.png)
+![Website Screenshot](SS/Web%20interface.png)
 ___________________________________________________________________________________________________________________________________________________________________________________________________________________
 # Step 1 – Create Networking Components
 **1. Create VPC**
@@ -83,7 +83,7 @@ Purpose:
 
 - Creates an isolated network for all AWS resources.
 
-![Website Screenshot](Screenshots/VPC.png)
+![Website Screenshot](SS/VPC.png)
 
 **2. Create Subnets**
 
@@ -110,7 +110,7 @@ Purpose:
 - Public subnets host internet-facing resources.
 - Private subnet hosts database resources.
 
-![Website Screenshot](Screenshots/Subnet.png)
+![Website Screenshot](SS/Subnets.png)
 
 **3. Create Internet Gateway**
 
@@ -122,7 +122,7 @@ Purpose:
 
 - Allows internet access to public resources.
 
-![Website Screenshot](Screenshots/IGW.png)
+![Website Screenshot](SS/Quick_loan-igw.png)
 
 **4. Create NAT Gateway**
 
@@ -134,7 +134,7 @@ Purpose:
 
 - Allows private resources to access internet for updates without exposing them publicly.
 
-![Website Screenshot](Screenshots/NAT.png)
+![Website Screenshot](SS/NAT.png)
 
 **5. Configure Route Tables**
 
@@ -167,7 +167,7 @@ Purpose:
 
 - Controls traffic flow inside VPC.
 
-![Website Screenshot](Screenshots/RouteTable.png)
+![Website Screenshot](SS/Routetable.pmg.png)
 
 # Step 2 – Configure Security Groups
 
@@ -199,7 +199,7 @@ Purpose:
 
 - Only application servers can access database.
 
-![Website Screenshot](Screenshots/SG.png)
+![Website Screenshot](SS/SG.png)
 
 # Step 3 – Launch EC2 Instances
 
@@ -237,7 +237,7 @@ Purpose:
 
 - Used to access private resources.
 
-![Website Screenshot](Screenshots/Instances.png)
+![Website Screenshot](SS/Istances.png)
 
 # Step 4 – Configure Application Server
 
@@ -269,7 +269,7 @@ Install PHP:
 
 >systemctl restart nginx
 
-![Website Screenshot](Screenshots/APPServer.png)
+![Website Screenshot](SS/Appserver.png)
 
 # Step 5 – Upload Website Files
 
@@ -287,8 +287,8 @@ Set permissions:
 
 >chmod -R 755 /usr/share/nginx/html/public
 
-![Website Screenshot](Screenshots/WINSCP_Transfer.png)
 
+![Website Screenshot](SS/WINSCP_Transfer%20files.png)
 # Step 6 – Create Amazon S3 Bucket
 
 >Create Bucket: AWS_Project_S32026
@@ -310,7 +310,7 @@ Purpose:
 - Stores static images.
 - Reduces EC2 storage usage.
 
-![Website Screenshot](Screenshots/S3.png)
+![Website Screenshot](SS/S3_bucket.png)
 
 # Step 7 – Update Application Image URLs
 
@@ -363,7 +363,7 @@ Disable:
 
 Launch RDS.
 
-![Website Screenshot](Screenshots/AWSDBCreated.png)
+![Website Screenshot](SS/Database createed.png)
 
 # Step 10 – Create Database Tables
 
@@ -398,7 +398,7 @@ Verify:
     SHOW TABLES;
 	DESC applications;
 
-![Database Entries](Screenshots/DataBase%20entries_asw.png)
+![Database Entries](SS/db entries.png.png)
 
 # Step 11 – Configure Domain
 
@@ -416,7 +416,7 @@ Purpose:
 
 - Access application using a friendly URL.
 
-![Website Screenshot](Screenshots/Domain.png)
+![Website Screenshot](SS/domain.png)
 
 # Step 12 – Configure Nginx Virtual Host
 
@@ -486,7 +486,7 @@ Purpose:
 
 - Creates reusable application image.
 
-![Website Screenshot](Screenshots/AMI.png)
+![Website Screenshot](SS/Ami.png)
 
 # Step 15 – Create Launch Template
 
@@ -506,7 +506,7 @@ Purpose:
 
 - Standard template for Auto Scaling.
 
-![Website Screenshot](Screenshots/LaunchTem.png)
+![Website Screenshot](SS/LT.png)
 
 # Step 16 – Create Target Group
 
@@ -518,7 +518,7 @@ Purpose:
 
 Register application instances.
 
-![Website Screenshot](Screenshots/TG.png)
+![Website Screenshot](SS/TG.png)
 
 # Step 17 – Create Application Load Balancer
 
@@ -530,7 +530,7 @@ Purpose:
 
 - Distributes traffic across multiple servers.
 
-![Website Screenshot](Screenshots/LB.png)
+![Website Screenshot](SS/lb.png)
 
 # Step 18 – Create Auto Scaling Group
 
@@ -552,7 +552,7 @@ Purpose:
 
 - Automatically adds/removes instances.
 
-![Auto Scaling](Screenshots/Auto%20Scale.png)
+![Auto Scaling](SS/Autoscale.png)
 
 # Step 19 – Monitoring
 1. CloudWatch
@@ -563,7 +563,7 @@ Create alarms:
 
 >CPU < 20%
 
-![Auto Scaling](Screenshots/Cloudwatch.png)
+![Auto Scaling](SS/cloudwatch.png)
 
 2. SNS
 
@@ -575,7 +575,7 @@ Purpose:
 
 - Sends notifications when alarms trigger.
 
-![Auto Scaling](Screenshots/SNS%20AWS.png)
+![Auto Scaling](SS/SNS.png)
 
 _____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
 # Architecture Outcome
